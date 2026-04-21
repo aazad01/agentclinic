@@ -4,10 +4,11 @@ Phases are intentionally small — 1 to 3 files, or one vertical slice. Ship som
 
 ---
 
-## Phase 1 — Project scaffold
+## Phase 1 — Project scaffold ✅
 - Replace current TypeScript stub with a Next.js app
 - Configure Tailwind CSS and shadcn/ui
 - Confirm dev server runs and home page renders
+- Minimal branded home page: AgentClinic wordmark, tagline, and a non-functional CTA button
 
 ## Phase 2 — Database foundation
 - Add Prisma with SQLite
@@ -48,6 +49,6 @@ Phases are intentionally small — 1 to 3 files, or one vertical slice. Ship som
 - Pulls live data from DB
 
 ## Phase 10 — Polish & marketing surface
-- Public-facing home page with AgentClinic branding and copy
-- Responsive layout audit
-- Tailwind theme tokens (brand colors, typography)
+- Enhance the home page (seeded in Phase 1) with full branded copy and imagery
+- Responsive layout audit across all pages
+- Tailwind theme tokens (brand colors, typography scale)
