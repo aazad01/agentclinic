@@ -40,3 +40,14 @@
     - One-sentence description of the clinic concept
     - A single CTA button ("Book an appointment" — non-functional placeholder)
 19. Verify the branded page renders correctly in the dev server with no regressions
+
+## Group 7 — Main layout shell
+
+20. Create `components/layout/layout.css`: structural styles for the three-zone layout
+    - `.site-layout`: CSS grid with `grid-template-rows: auto 1fr auto; min-height: 100vh`
+    - `.site-header`, `.site-main`, `.site-footer`: zone-level rules
+21. Create `components/layout/Header.tsx`: `<header>` with AgentClinic wordmark
+22. Create `components/layout/Footer.tsx`: `<footer>` with copyright line
+23. Create `components/layout/MainLayout.tsx`: imports `layout.css` and composes Header + `<main>` + Footer
+24. Update `app/layout.tsx`: import and render `<MainLayout>` inside `<body>`
+25. Update `app/page.tsx`: remove redundant `<main>` wrapper (now provided by MainLayout)

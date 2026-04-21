@@ -4,7 +4,7 @@ Phases are intentionally small — 1 to 3 files, or one vertical slice. Ship som
 
 ---
 
-## Phase 1 — Project scaffold
+## Phase 1 — Project scaffold ✅
 - Replace current TypeScript stub with a Next.js app
 - Configure Tailwind CSS and shadcn/ui
 - Confirm dev server runs and home page renders
