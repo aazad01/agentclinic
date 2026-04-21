@@ -1,6 +1,6 @@
 # Roadmap
 
-Phases are intentionally small — 1 to 3 files, or one vertical slice. Ship something real at the end of every phase.
+Phases are intentionally small — 1 to 3 files, or one vertical slice. Ship something real at the end of every phase. Each phase includes Vitest tests; `npm test` must pass before a phase is merged. All UI is mobile-first responsive; no page ships that breaks on a narrow viewport.
 
 ---
 
@@ -50,5 +50,5 @@ Phases are intentionally small — 1 to 3 files, or one vertical slice. Ship som
 
 ## Phase 10 — Polish & marketing surface
 - Enhance the home page (seeded in Phase 1) with full branded copy and imagery
-- Responsive layout audit across all pages
+- Final responsive layout audit: verify all pages at 375px, 768px, and 1280px
 - Tailwind theme tokens (brand colors, typography scale)

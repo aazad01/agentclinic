@@ -45,9 +45,21 @@
 
 20. Create `components/layout/layout.css`: structural styles for the three-zone layout
     - `.site-layout`: CSS grid with `grid-template-rows: auto 1fr auto; min-height: 100vh`
-    - `.site-header`, `.site-main`, `.site-footer`: zone-level rules
+    - `.site-container`: max-width 1280px, auto margins, responsive horizontal padding (`1rem` → `1.5rem` at `sm` → `2rem` at `xl`)
+    - `.site-header`, `.site-main`, `.site-footer`: zone-level rules; header and footer use `.site-container` for inner content
 21. Create `components/layout/Header.tsx`: `<header>` with AgentClinic wordmark
 22. Create `components/layout/Footer.tsx`: `<footer>` with copyright line
 23. Create `components/layout/MainLayout.tsx`: imports `layout.css` and composes Header + `<main>` + Footer
 24. Update `app/layout.tsx`: import and render `<MainLayout>` inside `<body>`
 25. Update `app/page.tsx`: remove redundant `<main>` wrapper (now provided by MainLayout)
+
+## Group 8 — Test suite
+
+26. `npm install --save-dev vitest @vitejs/plugin-react jsdom @testing-library/react @testing-library/jest-dom`
+27. Add `vitest.config.ts`: React plugin, `jsdom` environment, `globals: true`, `@/` alias, setup file
+28. Add `tests/setup.ts`: imports `@testing-library/jest-dom` to extend Vitest matchers
+29. Add `"vitest/globals"` to `compilerOptions.types` in `tsconfig.json`
+30. Add `tests/lib/utils.test.ts`: unit tests for the `cn` utility
+31. Add `tests/components/layout/Header.test.tsx`, `Footer.test.tsx`, `MainLayout.test.tsx`
+32. Add `tests/app/page.test.tsx`: asserts wordmark, tagline, and CTA button render
+33. Confirm `npm test` exits 0 with all 17 tests passing

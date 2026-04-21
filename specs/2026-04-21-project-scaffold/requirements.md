@@ -10,6 +10,8 @@ Replace the current TypeScript stub (`src/index.ts`) with a working Next.js 15 a
 - Install and configure Tailwind CSS
 - Install and configure shadcn/ui
 - A single home page (`app/page.tsx`) with a minimal branded hero: AgentClinic wordmark, tagline, one-liner, and a non-functional CTA button
+- Vitest test suite covering `cn`, layout components, and the home page; `npm test` passes
+- All UI is mobile-first responsive: layout uses a max-width container and breakpoint-aware padding; home page typography scales across viewports
 - Dev server starts cleanly with `npm run dev`
 
 ## What's out of scope
@@ -26,6 +28,8 @@ Replace the current TypeScript stub (`src/index.ts`) with a working Next.js 15 a
 | Package manager | npm | Already in use (package-lock.json present) |
 | Home page content | Minimal branded hero | Establish brand voice early; full polish deferred to Phase 10 |
 | Styling | Tailwind CSS + shadcn/ui | Satisfies Steve's modern-browser requirement; ships fast |
+| Testing | Vitest + Testing Library | `globals: true` for jest-dom compatibility; jsdom environment for component rendering |
+| Responsive strategy | Mobile-first with Tailwind breakpoints | Base styles target narrow viewports; `sm:`/`md:`/`lg:` layers add width; `.site-container` caps max-width at 1280px |
 
 ## Context
 

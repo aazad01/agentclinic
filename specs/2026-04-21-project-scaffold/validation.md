@@ -6,6 +6,7 @@ Phase 1 is complete and ready to merge when all of the following pass.
 
 - [ ] `npm run build` exits 0 with no TypeScript errors
 - [ ] No `any` types introduced (strict mode enforced in `tsconfig.json`)
+- [ ] `npm test` exits 0 with all 17 tests passing (5 suites: `cn`, Header, Footer, MainLayout, Home page)
 
 ## Manual checks
 
@@ -15,6 +16,12 @@ Phase 1 is complete and ready to merge when all of the following pass.
 - [ ] shadcn/ui is initialised: `components/ui/` exists and `lib/utils.ts` is present
 - [ ] `.next/` build cache is not committed (covered by `.gitignore`)
 - [ ] `src/` directory and old `index.ts` stub are gone
+
+## Responsive checks
+
+- [ ] No horizontal scroll at 375px, 768px, or 1280px viewport width
+- [ ] Home page typography scales correctly across breakpoints (verify in browser devtools)
+- [ ] Header and footer padding is proportionate at narrow and wide viewports
 
 ## Home page content checks
 
