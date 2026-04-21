@@ -1,0 +1,32 @@
+# Phase 1 — Project Scaffold: Requirements
+
+## Scope
+
+Replace the current TypeScript stub (`src/index.ts`) with a working Next.js 15 application. Confirm the full stack is wired together and the dev server renders a page.
+
+## What's in scope
+
+- Initialise Next.js 15 with App Router and TypeScript (strict)
+- Install and configure Tailwind CSS
+- Install and configure shadcn/ui
+- A single home page (`app/page.tsx`) confirming everything is running — proof of life, not branded content
+- Dev server starts cleanly with `npm run dev`
+
+## What's out of scope
+
+- Database, auth, or any domain models
+- Real content or AgentClinic branding (Phase 10)
+- Any page beyond `/`
+
+## Decisions
+
+| Decision | Choice | Reason |
+|---|---|---|
+| Next.js version | 15 | Latest stable; React 19, improved caching defaults |
+| Package manager | npm | Already in use (package-lock.json present) |
+| Home page content | Proof of life | Validate stack wiring before adding content |
+| Styling | Tailwind CSS + shadcn/ui | Satisfies Steve's modern-browser requirement; ships fast |
+
+## Context
+
+The existing repo has a bare `tsconfig.json` and `package.json` targeting a plain Node build. Phase 1 replaces that entirely with a Next.js project structure. The `src/` directory will be restructured to `app/` under the Next.js convention.
