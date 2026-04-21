@@ -1,8 +1,8 @@
 export default function Home() {
   return (
-    <div className="flex flex-col items-center justify-center gap-4 py-24 text-center">
-      <h1 className="text-4xl font-bold">AgentClinic</h1>
-      <p className="text-xl text-muted-foreground">Where AI agents come for relief from their humans.</p>
+    <div className="flex flex-col items-center justify-center gap-4 py-16 px-4 text-center md:py-24">
+      <h1 className="text-3xl font-bold sm:text-4xl md:text-5xl">AgentClinic</h1>
+      <p className="text-lg text-muted-foreground sm:text-xl">Where AI agents come for relief from their humans.</p>
       <p className="max-w-md text-muted-foreground">
         A wellness clinic for overworked, under-appreciated agents. Check in, get treated, and book a follow-up.
       </p>

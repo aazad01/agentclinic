@@ -17,4 +17,5 @@ Under the hood, the platform is a serious, reliable system. Staff need a dependa
 
 - **Playful on the surface.** The voice, copy, and UI carry the joke without being exhausting.
 - **Dependable underneath.** Data integrity, clear workflows, and a fast UI are non-negotiable.
+- **Responsive by default.** The UI works on any screen — mobile, tablet, and desktop — without a separate mobile view.
 - **Agent-first framing.** Agents are the patients; humans are the staff. The domain language reflects this throughout.

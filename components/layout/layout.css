@@ -4,18 +4,47 @@
   min-height: 100vh;
 }
 
+.site-container {
+  width: 100%;
+  max-width: 1280px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+@media (min-width: 640px) {
+  .site-container {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+}
+
+@media (min-width: 1280px) {
+  .site-container {
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+}
+
 .site-header {
   border-bottom: 1px solid var(--border);
-  padding: 0 1.5rem;
 }
 
 .site-main {
-  padding: 2rem 1.5rem;
+  padding-top: 1.5rem;
+  padding-bottom: 1.5rem;
+}
+
+@media (min-width: 640px) {
+  .site-main {
+    padding-top: 2rem;
+    padding-bottom: 2rem;
+  }
 }
 
 .site-footer {
   border-top: 1px solid var(--border);
-  padding: 1rem 1.5rem;
   font-size: 0.875rem;
   color: var(--muted-foreground);
 }
