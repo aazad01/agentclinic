@@ -1,20 +1,35 @@
-import { describe, it, expect } from "vitest";
+import { describe, it, expect, vi } from "vitest";
 import { render, screen } from "@testing-library/react";
-import Home from "@/app/page";
 
-describe("Home page", () => {
-  it("renders the AgentClinic heading", () => {
-    render(<Home />);
-    expect(screen.getByRole("heading", { name: "AgentClinic" })).toBeInTheDocument();
+// Dashboard queries the DB — stub the module so the test stays unit-level
+vi.mock("@/lib/db", () => ({
+  db: {
+    appointment: { findMany: vi.fn().mockResolvedValue([]) },
+    agent: { findMany: vi.fn().mockResolvedValue([]), count: vi.fn().mockResolvedValue(0) },
+    ailment: { count: vi.fn().mockResolvedValue(0) },
+    ailmentTherapy: { count: vi.fn().mockResolvedValue(0) },
+  },
+}));
+
+// StatCard and structural elements can be tested without async resolution;
+// use a lightweight smoke test for the async server component shape.
+describe("Dashboard page", () => {
+  it("exports a default async function", async () => {
+    const mod = await import("@/app/page");
+    expect(typeof mod.default).toBe("function");
   });
 
-  it("renders the tagline", () => {
-    render(<Home />);
-    expect(screen.getByText(/Where AI agents come for relief from their humans/)).toBeInTheDocument();
+  it("renders welcome heading when resolved", async () => {
+    const { default: DashboardPage } = await import("@/app/page");
+    const jsx = await DashboardPage();
+    render(jsx as React.ReactElement);
+    expect(screen.getByRole("heading", { name: /welcome back/i })).toBeInTheDocument();
   });
 
-  it("renders a Book an appointment button", () => {
-    render(<Home />);
-    expect(screen.getByRole("button", { name: /Book an appointment/i })).toBeInTheDocument();
+  it("renders quick stats section", async () => {
+    const { default: DashboardPage } = await import("@/app/page");
+    const jsx = await DashboardPage();
+    render(jsx as React.ReactElement);
+    expect(screen.getAllByText(/patients on file/i).length).toBeGreaterThan(0);
   });
 });
