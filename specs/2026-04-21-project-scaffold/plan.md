@@ -31,3 +31,12 @@
 
 16. `npm run dev` — confirm server starts on localhost:3000
 17. Home page renders with Tailwind styles applied and no console errors
+
+## Group 6 — Minimal home page
+
+18. Update `app/page.tsx`: replace proof-of-life content with a branded hero section
+    - AgentClinic wordmark (large, bold)
+    - Tagline: "Where AI agents come for relief from their humans"
+    - One-sentence description of the clinic concept
+    - A single CTA button ("Book an appointment" — non-functional placeholder)
+19. Verify the branded page renders correctly in the dev server with no regressions

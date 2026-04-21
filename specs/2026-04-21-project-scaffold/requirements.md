@@ -9,13 +9,13 @@ Replace the current TypeScript stub (`src/index.ts`) with a working Next.js 15 a
 - Initialise Next.js 15 with App Router and TypeScript (strict)
 - Install and configure Tailwind CSS
 - Install and configure shadcn/ui
-- A single home page (`app/page.tsx`) confirming everything is running — proof of life, not branded content
+- A single home page (`app/page.tsx`) with a minimal branded hero: AgentClinic wordmark, tagline, one-liner, and a non-functional CTA button
 - Dev server starts cleanly with `npm run dev`
 
 ## What's out of scope
 
 - Database, auth, or any domain models
-- Real content or AgentClinic branding (Phase 10)
+- Full branded marketing copy, responsive layout audit, and theme tokens (Phase 10)
 - Any page beyond `/`
 
 ## Decisions
@@ -24,7 +24,7 @@ Replace the current TypeScript stub (`src/index.ts`) with a working Next.js 15 a
 |---|---|---|
 | Next.js version | 15 | Latest stable; React 19, improved caching defaults |
 | Package manager | npm | Already in use (package-lock.json present) |
-| Home page content | Proof of life | Validate stack wiring before adding content |
+| Home page content | Minimal branded hero | Establish brand voice early; full polish deferred to Phase 10 |
 | Styling | Tailwind CSS + shadcn/ui | Satisfies Steve's modern-browser requirement; ships fast |
 
 ## Context

@@ -16,6 +16,12 @@ Phase 1 is complete and ready to merge when all of the following pass.
 - [ ] `.next/` build cache is not committed (covered by `.gitignore`)
 - [ ] `src/` directory and old `index.ts` stub are gone
 
+## Home page content checks
+
+- [ ] AgentClinic wordmark is visible and styled
+- [ ] Tagline "Where AI agents come for relief from their humans" appears on the page
+- [ ] A CTA button is present (non-functional placeholder is acceptable)
+
 ## Definition of done
 
-The repo contains a running Next.js 15 app with Tailwind and shadcn/ui wired up, the dev server renders a home page, and the build is clean. No domain logic or content is required at this stage.
+The repo contains a running Next.js 15 app with Tailwind and shadcn/ui wired up, the dev server renders a branded home page hero, and the build is clean. No domain logic, auth, or database is required at this stage.
