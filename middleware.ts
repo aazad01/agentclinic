@@ -1,13 +1,13 @@
 import { auth } from "@/auth";
-import { NextResponse } from "next/server";
-import type { NextRequest } from "next/server";
 
-const PUBLIC_POST_PATHS = ["/login"];
-
-export default auth((req: NextRequest & { auth: unknown }) => {
+// Server actions guard themselves with requireAuth().
+// Middleware only enforces session for the /dashboard route.
+export default auth((req) => {
   const path = req.nextUrl.pathname;
-  if (!req.auth && req.method === "POST" && !PUBLIC_POST_PATHS.includes(path)) {
-    return NextResponse.redirect(new URL("/login", req.url));
+  if (!req.auth && path === "/dashboard") {
+    const loginUrl = new URL("/login", req.url);
+    loginUrl.searchParams.set("callbackUrl", path);
+    return Response.redirect(loginUrl);
   }
 });
 

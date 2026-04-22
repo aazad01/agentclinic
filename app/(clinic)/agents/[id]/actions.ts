@@ -2,7 +2,14 @@
 
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
+import { auth } from "@/auth";
 import { db } from "@/lib/db";
+
+async function requireAuth(): Promise<FormState | null> {
+  const session = await auth();
+  if (!session) return { error: "You must be signed in to do that." };
+  return null;
+}
 
 const addComplaintSchema = z.object({
   name: z.string().min(1, "Name is required"),
@@ -24,6 +31,8 @@ const bookSessionSchema = z.object({
 export type FormState = { error?: string; success?: boolean };
 
 export async function addComplaint(agentId: number, _prev: FormState, formData: FormData): Promise<FormState> {
+  const authError = await requireAuth();
+  if (authError) return authError;
   const parsed = addComplaintSchema.safeParse({
     name: formData.get("name"),
     severity: formData.get("severity"),
@@ -40,6 +49,8 @@ export async function addComplaint(agentId: number, _prev: FormState, formData: 
 }
 
 export async function prescribeTherapy(_prev: FormState, formData: FormData): Promise<FormState> {
+  const authError = await requireAuth();
+  if (authError) return authError;
   const parsed = prescribeTherapySchema.safeParse({
     ailmentId: formData.get("ailmentId"),
     therapyId: formData.get("therapyId"),
@@ -62,6 +73,8 @@ export async function prescribeTherapy(_prev: FormState, formData: FormData): Pr
 }
 
 export async function bookSession(agentId: number, _prev: FormState, formData: FormData): Promise<FormState> {
+  const authError = await requireAuth();
+  if (authError) return authError;
   const parsed = bookSessionSchema.safeParse({
     staffName: formData.get("staffName"),
     scheduledAt: formData.get("scheduledAt"),

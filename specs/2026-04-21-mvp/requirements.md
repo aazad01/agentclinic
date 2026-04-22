@@ -155,7 +155,7 @@ To be finalized during implementation, but must include:
 
 - **Home page split:** `/` is the public marketing landing page; `/dashboard` is the authenticated staff dashboard
 - **Auth scope:** Read pages and `/dashboard` are public for demo/conference use; only POSTs/writes are protected via middleware
-- **Auth mechanism:** Middleware intercepts unauthenticated POSTs and redirects to `/login`; server actions do not each check session individually
+- **Auth mechanism:** Server actions each call `requireAuth()` and return an inline auth error when there is no session; middleware separately protects `/dashboard` with a hard redirect to `/login`
 - **Staff model:** Single hardcoded staff user in `.env` — no staff DB table in MVP
 - **Appointments pre-auth:** `staffName` is a free-text field in Phase 4; Phase 5 replaces it with the session user
 - **Therapy display:** Per-ailment (not a flat per-agent list) — matches the `AilmentTherapy` join table structure

@@ -13,7 +13,9 @@
       "Bash(npm test *)",
       "Bash(git *)",
       "Bash(npx prisma *)",
-      "Bash(npm list *)"
+      "Bash(npm list *)",
+      "Bash(npm init *)",
+      "Bash(npx playwright *)"
     ]
   }
 }

@@ -9,7 +9,10 @@
     "start": "next start",
     "lint": "next lint",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "test:e2e": "playwright test",
+    "dev:test": "cross-env DATABASE_URL=file:./test.db PORT=3001 next dev --port 3001",
+    "seed:test": "cross-env DATABASE_URL=file:./test.db tsx prisma/seed.ts"
   },
   "dependencies": {
     "@base-ui/react": "^1.4.1",
@@ -36,12 +39,16 @@
     "seed": "tsx prisma/seed.ts"
   },
   "devDependencies": {
+    "@playwright/test": "^1.59.1",
     "@testing-library/jest-dom": "^6.0.0",
     "@testing-library/react": "^16.0.0",
     "@types/node": "^22",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "@vitejs/plugin-react": "^4.0.0",
+    "cross-env": "^10.1.0",
+    "eslint": "9.39.4",
+    "eslint-config-next": "16.2.4",
     "jsdom": "^26.0.0",
     "ts-node": "^10.9.2",
     "tsx": "^4.21.0",

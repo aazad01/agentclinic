@@ -28,7 +28,6 @@ export function AddComplaintForm({ agentId }: Props) {
             id="complaint-name"
             name="name"
             type="text"
-            required
             className="w-full rounded-md border bg-background px-3 py-1.5 text-sm"
             placeholder="e.g. Context Window Anxiety"
           />
