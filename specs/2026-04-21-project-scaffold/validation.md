@@ -4,9 +4,9 @@ Phase 1 is complete and ready to merge when all of the following pass.
 
 ## Automated checks
 
-- [ ] `npm run build` exits 0 with no TypeScript errors
+- [x] `npm run build` exits 0 with no TypeScript errors
 - [ ] No `any` types introduced (strict mode enforced in `tsconfig.json`)
-- [ ] `npm test` exits 0 with all 17 tests passing (5 suites: `cn`, Header, Footer, MainLayout, Home page)
+- [x] `npm test` exits 0 with all 17 tests passing (5 suites: `cn`, Header, Footer, MainLayout, Home page)
 
 ## Manual checks
 
@@ -15,7 +15,7 @@ Phase 1 is complete and ready to merge when all of the following pass.
 - [ ] Tailwind utility classes apply correctly (verify via browser devtools)
 - [ ] shadcn/ui is initialised: `components/ui/` exists and `lib/utils.ts` is present
 - [ ] `.next/` build cache is not committed (covered by `.gitignore`)
-- [ ] `src/` directory and old `index.ts` stub are gone
+- [x] `src/` directory and old `index.ts` stub are gone
 
 ## Responsive checks
 

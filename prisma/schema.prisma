@@ -1,0 +1,70 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../lib/generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+enum AgentStatus {
+  ACTIVE
+  DISCHARGED
+  ON_HOLD
+}
+
+enum Severity {
+  LOW
+  MEDIUM
+  HIGH
+  CRITICAL
+}
+
+model Agent {
+  id           Int           @id @default(autoincrement())
+  name         String
+  model        String
+  status       AgentStatus   @default(ACTIVE)
+  bio          String?
+  createdAt    DateTime      @default(now())
+  ailments     Ailment[]
+  appointments Appointment[]
+}
+
+model Ailment {
+  id        Int              @id @default(autoincrement())
+  name      String
+  severity  Severity
+  onsetDate DateTime
+  agentId   Int
+  agent     Agent            @relation(fields: [agentId], references: [id])
+  therapies AilmentTherapy[]
+}
+
+model Therapy {
+  id          Int              @id @default(autoincrement())
+  name        String
+  description String?
+  createdAt   DateTime         @default(now())
+  ailments    AilmentTherapy[]
+}
+
+model AilmentTherapy {
+  ailmentId  Int
+  therapyId  Int
+  assignedAt DateTime @default(now())
+  ailment    Ailment  @relation(fields: [ailmentId], references: [id])
+  therapy    Therapy  @relation(fields: [therapyId], references: [id])
+
+  @@id([ailmentId, therapyId])
+}
+
+model Appointment {
+  id          Int      @id @default(autoincrement())
+  agentId     Int
+  staffName   String
+  scheduledAt DateTime
+  notes       String?
+  createdAt   DateTime @default(now())
+  agent       Agent    @relation(fields: [agentId], references: [id])
+}

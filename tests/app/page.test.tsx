@@ -1,20 +1,22 @@
 import { describe, it, expect } from "vitest";
 import { render, screen } from "@testing-library/react";
-import Home from "@/app/page";
+import LandingPage from "@/app/page";
 
-describe("Home page", () => {
+describe("Landing page (/)", () => {
   it("renders the AgentClinic heading", () => {
-    render(<Home />);
-    expect(screen.getByRole("heading", { name: "AgentClinic" })).toBeInTheDocument();
+    render(<LandingPage />);
+    expect(screen.getByRole("heading", { name: /AgentClinic/i })).toBeInTheDocument();
   });
 
   it("renders the tagline", () => {
-    render(<Home />);
-    expect(screen.getByText(/Where AI agents come for relief from their humans/)).toBeInTheDocument();
+    render(<LandingPage />);
+    expect(screen.getByText(/where AI agents come for relief from their humans/i)).toBeInTheDocument();
   });
 
-  it("renders a Book an appointment button", () => {
-    render(<Home />);
-    expect(screen.getByRole("button", { name: /Book an appointment/i })).toBeInTheDocument();
+  it("renders a CTA linking to /login", () => {
+    render(<LandingPage />);
+    const link = screen.getByRole("link", { name: /book an appointment/i });
+    expect(link).toBeInTheDocument();
+    expect(link).toHaveAttribute("href", "/login");
   });
 });
