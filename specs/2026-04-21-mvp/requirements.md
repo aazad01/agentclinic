@@ -51,16 +51,16 @@ The MVP is the complete, shippable version of AgentClinic: every core workflow f
 
 ### Pages / UI
 
-- Therapy list inline on agent detail page under a "Treatment plan" section
-- Assign-therapy form: select from existing therapies, submit via server action
+- Therapies are displayed **per ailment** — each ailment card on the agent detail page shows its assigned therapies as inline badges; there is no separate flat therapy list per agent
+- "+ Prescribe therapy" inline form sits inside each ailment card; selects from the full therapy list in DB
 - Seed at least 3 therapies in `prisma/seed.ts`
 
 ### Copy
 | Concept | Copy |
 |---|---|
-| Section heading | "Treatment plan" |
-| Assign CTA | "+ Prescribe therapy" |
-| Empty state | "No therapies prescribed yet" |
+| Prescribe CTA | "+ Prescribe therapy" |
+| Therapy badge | therapy name |
+| Empty (ailment has none) | no badge shown; form still available |
 
 ---
 
@@ -99,22 +99,25 @@ The MVP is the complete, shippable version of AgentClinic: every core workflow f
 
 - NextAuth.js with credentials provider (username + password)
 - Single hardcoded staff account for MVP (credentials stored in `.env`)
-- All server actions and write routes require an active session; unauthenticated requests redirect to `/login`
-- Read-only pages (`/agents`, `/agents/[id]`, `/appointments`) accessible without login for demo purposes
+- Auth protection is enforced at the middleware layer: unauthenticated POST requests are redirected to `/login`; server actions do not each re-check session individually
+- Read-only pages (`/agents`, `/agents/[id]`, `/appointments`, `/dashboard`) accessible without login for demo/conference purposes
+- After login, redirect to `/dashboard`
 - Session displayed in sidebar nav (staff name + sign-out button)
 
 ### Pages / UI
 
 - `/login` — simple form, branded, mobile-first
 - Nav shows logged-in staff name and sign-out when authenticated
+- Forms on public pages render visually but POST actions redirect to `/login` if no session
 
 ---
 
 ## Phase 6 — Dashboard home
 
-### Page: `/`
+### Page: `/dashboard`
 
-Staff landing page (replaces the Phase 1 placeholder CTA). Pulls live data.
+Staff-facing live dashboard. Authenticated route within the `(clinic)` layout group.
+`/` remains the public landing page (see Phase 7).
 
 ### Widgets
 
@@ -134,8 +137,8 @@ Three-column grid on desktop, single column on mobile.
 
 ### Tasks
 
-- Full branded home page copy and imagery (replaces Phase 1 CTA stub)
-- Tailwind theme tokens: brand colors, typography scale defined in `tailwind.config`
+- Full branded `/` landing page: copy, imagery, and a "Book an appointment" CTA linking to `/login` (replaces the Phase 1 placeholder)
+- Tailwind theme tokens: brand colors, typography scale defined in `app/globals.css` (`@theme` block — Tailwind v4 convention; there is no `tailwind.config.ts` in this project)
 - Final responsive audit: every page verified at 375px, 768px, and 1280px
 - Consistent severity and status badge colors/icons across all pages
 
@@ -150,7 +153,11 @@ To be finalized during implementation, but must include:
 
 ## Key decisions
 
-- **Auth scope:** Read pages are public for demo/conference use; only writes are protected
+- **Home page split:** `/` is the public marketing landing page; `/dashboard` is the authenticated staff dashboard
+- **Auth scope:** Read pages and `/dashboard` are public for demo/conference use; only POSTs/writes are protected via middleware
+- **Auth mechanism:** Middleware intercepts unauthenticated POSTs and redirects to `/login`; server actions do not each check session individually
 - **Staff model:** Single hardcoded staff user in `.env` — no staff DB table in MVP
 - **Appointments pre-auth:** `staffName` is a free-text field in Phase 4; Phase 5 replaces it with the session user
-- **Phase 7 is a hard MVP gate:** The app does not ship without the responsive audit and theme tokens
+- **Therapy display:** Per-ailment (not a flat per-agent list) — matches the `AilmentTherapy` join table structure
+- **Theme tokens location:** `app/globals.css` `@theme` block (Tailwind v4); no `tailwind.config.ts`
+- **Phase 7 is a hard MVP gate:** The app does not ship without the responsive audit, theme tokens, and full `/` landing page

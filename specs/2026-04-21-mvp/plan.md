@@ -99,10 +99,12 @@ status: planning
 
 ### Group 13 — Widgets
 
-37. Replace Phase 1 CTA placeholder on `app/page.tsx` with staff dashboard layout
+37. Create `app/(clinic)/dashboard/page.tsx` — staff dashboard (server component inside clinic route group)
 38. "Today's sessions" widget — query appointments where `scheduledAt` date = today
 39. "Recent patients" widget — last 5 agents by `createdAt`
 40. "Quick stats" widget — total agents, open ailments, active therapies (counts)
+40a. Add "Dashboard" link to sidebar nav pointing to `/dashboard`
+40b. After login, redirect to `/dashboard` (not `/`)
 
 ### Group 14 — Layout
 
@@ -120,12 +122,12 @@ status: planning
 
 ### Group 16 — Theme tokens
 
-45. Define brand color, accent, heading font, body font tokens in `tailwind.config.ts`
+45. Define brand color, accent, heading font, body font tokens in the `@theme` block of `app/globals.css` (Tailwind v4 — no `tailwind.config.ts`)
 46. Apply tokens consistently across all pages (replace any hardcoded color classes)
 
 ### Group 17 — Home page copy & imagery
 
-47. Replace dashboard placeholder copy with full branded home page copy
+47. Build `app/page.tsx` as the public marketing landing page: headline, tagline, CTA ("Book an appointment") linking to `/login`
 48. Add any imagery/illustrations to `public/`
 
 ### Group 18 — Responsive audit

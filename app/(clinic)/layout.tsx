@@ -17,6 +17,14 @@ export default async function ClinicLayout({ children }: ClinicLayoutProps) {
         <ul className="flex flex-row gap-1 md:flex-col">
           <li>
             <Link
+              href="/dashboard"
+              className="block rounded-md px-4 py-2 text-sm font-medium transition-colors hover:bg-accent hover:text-accent-foreground"
+            >
+              Dashboard
+            </Link>
+          </li>
+          <li>
+            <Link
               href="/agents"
               className="block rounded-md px-4 py-2 text-sm font-medium transition-colors hover:bg-accent hover:text-accent-foreground"
             >

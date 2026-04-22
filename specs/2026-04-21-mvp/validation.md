@@ -55,21 +55,23 @@ All criteria must be met before the MVP branch is merged to main.
 
 ## Phase 6 — Dashboard home
 
-- [ ] `/` renders the staff dashboard (not the Phase 1 CTA) when implemented
-- [ ] "Today's sessions" widget shows appointments with today's date only
+- [ ] `/dashboard` renders the staff dashboard (not a 404)
+- [ ] "Today's sessions" widget shows only appointments with today's date
 - [ ] "Recent patients" widget shows last 5 agents by `createdAt`
 - [ ] "Quick stats" counts are accurate against seeded data
 - [ ] Three-column layout on desktop; single column on mobile (375px)
 - [ ] Each widget is a distinct, legible card
+- [ ] "Dashboard" link in sidebar nav navigates to `/dashboard`
+- [ ] After login, user is redirected to `/dashboard`
 - [ ] `npm test` passes
 
 ---
 
 ## Phase 7 — Polish & marketing
 
-- [ ] Brand color, accent, heading font, and body font tokens defined in `tailwind.config.ts`
+- [ ] Brand color, accent, heading font, and body font tokens defined in the `@theme` block of `app/globals.css`
 - [ ] No hardcoded color classes remain that contradict the theme tokens
-- [ ] Home page has full branded copy (not a placeholder)
+- [ ] `/` is the public landing page with branded copy and a CTA linking to `/login`
 - [ ] Severity badges use consistent colors across agent detail and appointments pages
 - [ ] Status badges use consistent colors with tooltips on agent list and detail pages
 - [ ] Every page passes the responsive audit at 375px, 768px, and 1280px with no overflow or broken layout
@@ -83,4 +85,4 @@ All criteria must be met before the MVP branch is merged to main.
 - [ ] All phase checklists above are complete
 - [ ] `npm run build` clean
 - [ ] `npm test` green
-- [ ] Manual smoke test: create an agent → add an ailment → prescribe a therapy → book a session → view dashboard → verify counts update
+- [ ] Manual smoke test: open a seeded agent → add an ailment → prescribe a therapy → book a session → navigate to `/dashboard` → verify counts update

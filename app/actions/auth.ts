@@ -7,7 +7,7 @@ export async function login(_prev: unknown, formData: FormData) {
     await signIn("credentials", {
       username: formData.get("username"),
       password: formData.get("password"),
-      redirectTo: "/",
+      redirectTo: "/dashboard",
     });
   } catch {
     return { error: "Invalid username or password." };
