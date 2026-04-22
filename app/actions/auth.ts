@@ -9,7 +9,9 @@ export async function login(_prev: unknown, formData: FormData) {
       password: formData.get("password"),
       redirectTo: "/dashboard",
     });
-  } catch {
+  } catch (e) {
+    // NextAuth v5 throws a NEXT_REDIRECT on success — re-throw it so the redirect lands
+    if (e instanceof Error && e.message === "NEXT_REDIRECT") throw e;
     return { error: "Invalid username or password." };
   }
 }
